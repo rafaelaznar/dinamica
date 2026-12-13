@@ -1,0 +1,64 @@
+/* Estilos específicos de la página de bases matemáticas.
+   Reutiliza el sistema visual de estilos.css. */
+
+.math-hero .lead { max-width: 68ch; }
+
+.math-inputs {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+}
+.math-inputs .control input[type="number"] { width: 100%; }
+
+.math-result {
+  display: flex; flex-direction: column; justify-content: center;
+  gap: .2rem; text-align: center;
+}
+.math-result .mr-value {
+  font-family: var(--font-math); font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.1; color: var(--accent-deep); font-variant-numeric: tabular-nums;
+}
+.math-result .mr-label { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.math-result .mr-formula { font-size: .82rem; color: var(--muted); }
+.math-result .mr-error { color: var(--danger); font-size: .85rem; }
+
+.math-tool .sim-body { grid-template-columns: minmax(300px, 390px) minmax(0, 1fr); }
+.math-tool .sim-stage { min-height: 220px; }
+.math-tool .sim-controls { gap: .65rem; }
+
+.math-check-list {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: .45rem; margin: 1rem 0;
+}
+.math-check-list .check-item { background: var(--surface); border: 1px solid var(--line); }
+
+.math-note-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .8rem; }
+
+@media (max-width: 700px) {
+  .math-inputs { grid-template-columns: 1fr; }
+  .math-tool .sim-body { grid-template-columns: 1fr; }
+}
+
+
+/* La calculadora no debe heredar la etiqueta de las tarjetas de teoría */
+.sim.math-tool {
+  padding: 0;
+  border-left: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+.sim.math-tool::before { display: none; }
+.readout .r-label.math-label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: .7rem;
+}
+
+
+.math-result .mr-unit {
+  font-size: .8rem;
+  font-weight: 650;
+  color: var(--muted);
+  margin-top: -.1rem;
+}
+
+
+.math-result .mr-value { overflow-wrap: anywhere; }

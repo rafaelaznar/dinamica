@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bases matemáticas · Dinámica 1.º de Bachillerato</title>
+  <meta name="description" content="Bases matemáticas necesarias para resolver los problemas de Dinámica de Física y Química de 1.º de Bachillerato: unidades, álgebra, trigonometría, vectores, gráficas y cálculo conceptual.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/matematicas.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="progress-top" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- Marcadores de flecha para los SVG de esta página -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+    <defs>
+      <marker id="arrow-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#39434c"></path></marker>
+      <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b23a2c"></path></marker>
+      <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c5f9e"></path></marker>
+      <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d5c63"></path></marker>
+      <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a96a1b"></path></marker>
+    </defs>
+  </svg>
+
+  <header class="mobile-bar">
+    <button class="icon-btn" id="menuBtn" aria-label="Abrir el índice" aria-controls="sidebar" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <span class="mobile-title">Bases matemáticas</span>
+    <button class="icon-btn" data-theme-toggle aria-label="Cambiar entre tema claro y oscuro">
+      <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Índice de bases matemáticas">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">ƒx</span>
+        <span class="brand-text"><strong>Bases matemáticas</strong><span>Dinámica · 1.º BTO</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <div class="nav-group">
+          <span class="nav-title">Bases</span>
+          <a href="#inicio-mates"><span class="num">·</span> Portada</a>
+          <a href="#numeros"><span class="num">1</span> Números y unidades</a>
+          <a href="#algebra"><span class="num">2</span> Álgebra</a>
+          <a href="#trigonometria"><span class="num">3</span> Trigonometría</a>
+          <a href="#vectores"><span class="num">4</span> Vectores</a>
+          <a href="#graficas"><span class="num">5</span> Gráficas</a>
+          <a href="#calculo"><span class="num">6</span> Cálculo conceptual</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-title">Herramientas</span>
+          <a href="#errores-matematicos"><span class="num">!</span> Errores y checklist</a>
+          <a href="#formulario-matematico"><span class="num">ƒ</span> Formulario</a>
+          <a href="index.html"><span class="num">←</span> Volver a Dinámica</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="foot-row"><span>Lectura</span><span id="pctRead">0 %</span></div>
+        <div class="mini-progress" aria-hidden="true"><span id="miniBar"></span></div>
+        <button class="btn btn-small" data-theme-toggle style="justify-content:flex-start">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          Tema claro / oscuro
+        </button>
+        <span>Matemáticas aplicadas · Sin cálculo innecesario</span>
+      </div>
+    </aside>
+
+    <main class="content" id="contenido">
+      <section class="hero math-hero" id="inicio-mates">
+        <div class="wrap">
+          <span class="kicker">Bases matemáticas · Dinámica 1.º de Bachillerato</span>
+          <h1>Las matemáticas que <span class="accent">sostienen</span> la Dinámica</h1>
+          <p class="lead">
+            No es un libro de Matemáticas: es un manual de herramientas. Aquí están las operaciones
+            que de verdad aparecen en los problemas de fuerzas, con la explicación de por qué funcionan,
+            cuándo se aplican y cómo comprobar el resultado.
+          </p>
+          <div class="meta">
+            <span class="chip">Unidades y precisión</span>
+            <span class="chip">Álgebra y sistemas</span>
+            <span class="chip">Trigonometría</span>
+            <span class="chip">Vectores y gráficas</span>
+            <span class="chip">MathJax local</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#numeros">Empezar por los números</a>
+            <a class="btn" href="#mapa-mates">Ver el mapa completo</a>
+            <a class="btn" href="index.html">Volver al temario de Dinámica</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <section class="index-section" id="mapa-mates">
+          <div class="section-head">
+            <span class="eyebrow">Mapa de herramientas</span>
+            <h2>Seis bloques para no atascarte en el álgebra</h2>
+            <p>
+              Cada bloque explica la herramienta, la aplica a un caso de Dinámica y señala el error
+              matemático que más se comete. Al final hay un formulario y una lista de comprobación.
+            </p>
+          </div>
+
+          <div class="index-grid">
+            <a class="index-card" href="#numeros">
+              <span class="ic-top"><span class="ic-num">1</span><span class="pill">Base</span></span>
+              <span class="ic-title">Números, unidades y precisión</span>
+              <span class="ic-desc">Notación científica, SI, factores de conversión, cifras significativas y dimensiones.</span>
+              <span class="ic-tags"><span>potencias</span><span>SI</span><span>redondeo</span></span>
+            </a>
+            <a class="index-card" href="#algebra">
+              <span class="ic-top"><span class="ic-num">2</span><span class="pill">Esencial</span></span>
+              <span class="ic-title">Álgebra para despejar</span>
+              <span class="ic-desc">Signos, fracciones, despejes, sistemas de ecuaciones, cuadráticas y raíces.</span>
+              <span class="ic-tags"><span>despejar</span><span>sistemas</span><span>2.º grado</span></span>
+            </a>
+            <a class="index-card" href="#trigonometria">
+              <span class="ic-top"><span class="ic-num">3</span><span class="pill">Clave</span></span>
+              <span class="ic-title">Geometría y trigonometría</span>
+              <span class="ic-desc">Triángulos, seno, coseno, tangente, ángulos notables, planos inclinados y radianes.</span>
+              <span class="ic-tags"><span>SOH-CAH-TOA</span><span>sen/cos</span><span>rad</span></span>
+            </a>
+            <a class="index-card" href="#vectores">
+              <span class="ic-top"><span class="ic-num">4</span><span class="pill">Lenguaje</span></span>
+              <span class="ic-title">Vectores</span>
+              <span class="ic-desc">Componentes, módulo, dirección, suma, resta y proyección sobre un eje.</span>
+              <span class="ic-tags"><span>componentes</span><span>resultante</span><span>proyección</span></span>
+            </a>
+            <a class="index-card" href="#graficas">
+              <span class="ic-top"><span class="ic-num">5</span><span class="pill">Interpretar</span></span>
+              <span class="ic-title">Funciones y gráficas</span>
+              <span class="ic-desc">Rectas, parábolas, proporcionalidad inversa y lectura de pendientes y áreas.</span>
+              <span class="ic-tags"><span>pendiente</span><span>área</span><span>v–t</span></span>
+            </a>
+            <a class="index-card" href="#calculo">
+              <span class="ic-top"><span class="ic-num">6</span><span class="pill">Conexión</span></span>
+              <span class="ic-title">Pendiente, área y cálculo</span>
+              <span class="ic-desc">Qué significa derivar e integrar en Física, sin convertir la página en un curso de Análisis.</span>
+              <span class="ic-tags"><span>derivada</span><span>integral</span><span>instantáneo</span></span>
+            </a>
+          </div>
+
+          <div class="index-grid" style="margin-top:.8rem">
+            <a class="index-card tool" href="#errores-matematicos">
+              <span class="ic-top"><span class="ic-num">!</span><span class="pill">Control</span></span>
+              <span class="ic-title">Errores típicos y checklist</span>
+              <span class="ic-desc">Los fallos de álgebra, trigonometría y unidades que más puntos cuestan.</span>
+            </a>
+            <a class="index-card tool" href="#formulario-matematico">
+              <span class="ic-top"><span class="ic-num">ƒ</span><span class="pill">Resumen</span></span>
+              <span class="ic-title">Formulario matemático</span>
+              <span class="ic-desc">Potencias, raíces, trigonometría, ecuaciones y gráficas en una sola tabla.</span>
+            </a>
+            <a class="index-card tool" href="index.html#metodo">
+              <span class="ic-top"><span class="ic-num">↩</span><span class="pill">Método</span></span>
+              <span class="ic-title">Protocolo de resolución</span>
+              <span class="ic-desc">Los seis pasos que se usan en todos los problemas del temario.</span>
+            </a>
+          </div>
+        </section>
+
+
+        <!-- ================= 1. NÚMEROS Y UNIDADES ================= -->
+        <section class="block" id="numeros">
+          <div class="block-head">
+            <span class="block-num" aria-hidden="true">1</span>
+            <div>
+              <span class="eyebrow">Base 1 · El lenguaje de los datos</span>
+              <h2>Números, unidades y precisión</h2>
+              <p class="lead">
+                Antes de despejar nada, los datos deben estar en unidades coherentes. Un resultado
+                numéricamente correcto con unidades mezcladas está mal.
+              </p>
+            </div>
+          </div>
+
+          <div class="math-bridge">
+            <strong>Conecta con Dinámica:</strong>
+            <span class="bridge-links">
+              <a href="index.html#c0-1">Bloque 0.1 · magnitudes y SI</a>
+              <a href="index.html#c1-3">Masa y peso</a>
+              <a href="index.html#c12-6">Potencia y rendimiento</a>
+            </span>
+          </div>
+
+          <article class="concept" id="num-1-1">
+            <h3><span class="c-num">1.1</span> Potencias de 10 y notación científica</h3>
+
+            <p>
+              La notación científica escribe un número como <span class="eq">a · 10<sup>n</sup></span>,
+              donde <span class="eq">1 ≤ |a| &lt; 10</span> y <span class="eq">n</span> es un entero.
+              Sirve para manejar números muy grandes o muy pequeños sin contar ceros.
+            </p>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Regla</th><th>Expresión</th><th>Ejemplo</th></tr></thead>
+                <tbody>
+                  <tr><td>Producto</td><td><span class="eq">10<sup>a</sup> · 10<sup>b</sup> = 10<sup>a+b</sup></span></td><td><span class="eq">10<sup>3</sup> · 10<sup>−5</sup> = 10<sup>−2</sup></span></td></tr>
+                  <tr><td>Cociente</td><td><span class="eq">10<sup>a</sup> / 10<sup>b</sup> = 10<sup>a−b</sup></span></td><td><span class="eq">10<sup>−4</sup> / 10<sup>2</sup> = 10<sup>−6</sup></span></td></tr>
+                  <tr><td>Potencia de potencia</td><td><span class="eq">(10<sup>a</sup>)<sup>b</sup> = 10<sup>a·b</sup></span></td><td><span class="eq">(10<sup>−3</sup>)<sup>2</sup> = 10<sup>−6</sup></span></td></tr>
+                  <tr><td>Exponente negativo</td><td><span class="eq">10<sup>−a</sup> = 1/10<sup>a</sup></span></td><td><span class="eq">10<sup>−2</sup> = 0,01</span></td></tr>
+                  <tr><td>Exponente cero</td><td><span class="eq">10<sup>0</sup> = 1</span></td><td><span class="eq">5·10<sup>0</sup> = 5</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="derivation">
+              <div class="dstep"><span class="dnum">1</span><h4>Números pequeños</h4>
+                <p><span class="eq">0,00045</span> tiene la coma cuatro lugares a la derecha del 4. Para llevarla
+                entre el 4 y el 5 hay que moverla 4 posiciones: <span class="eq">4,5 · 10<sup>−4</sup></span>.</p>
+              </div>
+              <div class="dstep"><span class="dnum">2</span><h4>Números grandes</h4>
+                <p><span class="eq">3 200</span> se escribe <span class="eq">3,2 · 10<sup>3</sup></span>.
+                El exponente positivo no significa que el número sea “más grande”: solo indica cuántas
+                posiciones se desplazó la coma.</p>
+              </div>
+            </div>
+
+            <div class="warn">
+              <h4>La calculadora no siempre muestra lo que crees</h4>
+              <p style="margin:0">
+                <span class="eq">4.5E−4</span> significa <span class="eq">4,5 · 10<sup>−4</sup></span>.
+                No es <span class="eq">4,5 · 10<sup>4</sup></span>. Comprueba el signo del exponente antes de operar.
+              </p>
+            </div>
+          </article>
+
+          <article class="concept" id="num-1-2">
+            <h3><span class="c-num">1.2</span> El Sistema Internacional y los factores de conversión <span class="priority"><span class="stars">★★★</span> Imprescindible</span></h3>
+
+            <p>
+              En Dinámica se usan sobre todo longitud (m), masa (kg) y tiempo (s). De ellas salen
+              el newton (<span class="eq">N = kg·m/s<sup>2</sup></span>) y el julio
+              (<span class="eq">J = N·m</span>). Los prefijos cambian la escala:
+            </p>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Prefijo</th><th>Símbolo</th><th>Factor</th><th>Ejemplo</th></tr></thead>
+                <tbody>
+                  <tr><td>kilo</td><td>k</td><td><span class="eq">10<sup>3</sup></span></td><td>1 km = 1000 m</td></tr>
+                  <tr><td>centi</td><td>c</td><td><span class="eq">10<sup>−2</sup></span></td><td>1 cm = 0,01 m</td></tr>
+                  <tr><td>mili</td><td>m</td><td><span class="eq">10<sup>−3</sup></span></td><td>1 mm = 0,001 m</td></tr>
+                  <tr><td>micro</td><td>μ</td><td><span class="eq">10<sup>−6</sup></span></td><td>1 μm = 10<sup>−6</sup> m</td></tr>
+                  <tr><td>nano</td><td>n</td><td><span class="eq">10<sup>−9</sup></span></td><td>1 nm = 10<sup>−9</sup> m</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="math-tool">
+              <h4>Método del factor de conversión</h4>
+              <p>
+                Multiplica por una fracción que valga 1 y que cancele la unidad que no quieres. La unidad
+                que queda es la que buscabas.
+              </p>
+              <div class="mline">
+                <span class="eq">72 km/h · <span class="frac"><span class="num">1000 m</span><span class="den">1 km</span></span> · <span class="frac"><span class="num">1 h</span><span class="den">3600 s</span></span> = 20 m/s</span>
+                <span class="why">km y h se cancelan; quedan m/s.</span>
+              </div>
+              <p style="margin-bottom:0">
+                Atajos que conviene memorizar: <span class="eq">km/h → m/s: dividir entre 3,6</span>;
+                <span class="eq">g → kg: dividir entre 1000</span>; <span class="eq">cm → m: dividir entre 100</span>;
+                <span class="eq">kp → N: multiplicar por 9,8</span>.
+              </p>
+            </div>
+
+            <h4>Ejemplo aplicado: pasar un dato antes de usarlo</h4>
+            <p>
+              Un coche de <span class="eq">1,2 t</span> circula a <span class="eq">90 km/h</span>.
+              En el SI: <span class="eq">m = 1,2 · 10<sup>3</sup> kg</span> y
+              <span class="eq">v = 90/3,6 = 25 m/s</span>. Si en la fórmula escribes 90 o 1,2, el resultado
+              no tendrá sentido.
+            </p>
+
+            <div class="sim math-tool" id="tool-unidades">
+              <div class="sim-head"><span class="tag">Calculadora</span><h4>Conversor de unidades</h4></div>
+              <div class="sim-body">
+                <div class="sim-controls">
+                  <div class="control">
+                    <div class="control-top"><label for="ucValue">Valor</label></div>
+                    <input id="ucValue" type="number" value="72" step="any" inputmode="decimal">
+                  </div>
+                  <div class="control">
+                    <div class="control-top"><label for="ucFrom">Desde</label></div>
+                    <select id="ucFrom">
+                      <optgroup label="Velocidad"><option value="kmh">km/h</option><option value="ms">m/s</option></optgroup>
+                      <optgroup label="Longitud"><option value="cm">cm</option><option value="m">m</option></optgroup>
+                      <optgroup label="Masa"><option value="g">g</option><option value="kg">kg</option><option value="t">t</option></optgroup>
+                      <optgroup label="Fuerza"><option value="kp">kp</option><option value="N">N</option></optgroup>
+                      <optgroup label="Ángulo"><option value="deg">grados (°)</option><option value="rad">radianes (rad)</option></optgroup>
+                    </select>
+                  </div>
+                  <div class="control">
+                    <div class="control-top"><label for="ucTo">Hasta</label></div>
+                    <select id="ucTo">
+                      <optgroup label="Velocidad"><option value="ms">m/s</option><option value="kmh">km/h</option></optgroup>
+                      <optgroup label="Longitud"><option value="m">m</option><option value="cm">cm</option></optgroup>
+                      <optgroup label="Masa"><option value="kg">kg</option><option value="g">g</option><option value="t">t</option></optgroup>
+                      <optgroup label="Fuerza"><option value="N">N</option><option value="kp">kp</option></optgroup>
+                      <optgroup label="Ángulo"><option value="rad">radianes (rad)</option><option value="deg">grados (°)</option></optgroup>
+                    </select>
+                  </div>
+                </div>
+                <div class="sim-stage">
+                  <div class="math-result">
+                    <span class="mr-label">Resultado</span>
+                    <span class="mr-value" id="ucResult">20</span>
+                    <span class="mr-unit" id="ucUnit">m/s</span>
+                    <span class="mr-formula" id="ucFormula">72 km/h ÷ 3,6 = 20 m/s</span>
+                  </div>
+                </div>
+                <div class="sim-readout">
+                  <div class="readout"><span class="r-label">Factor</span><span class="r-value" id="ucFactor">0,2778</span></div>
+                  <div class="readout"><span class="r-label">Comprobación</span><span class="r-value" id="ucCheck" style="font-size:.95rem">20 m/s × 3,6 = 72 km/h</span></div>
+                </div>
+                <details class="sim-math">
+                  <summary>Ver el criterio</summary>
+                  <div class="math-body">
+                    <p style="margin:0">Solo se puede convertir entre unidades de la misma magnitud. Si mezclas velocidad con masa, el resultado no tiene sentido físico.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <article class="concept" id="num-1-3">
+            <h3><span class="c-num">1.3</span> Cifras significativas y redondeo</h3>
+
+            <p>
+              Las <strong>cifras significativas</strong> son las que aportan información real sobre la
+              precisión de una medida. No es lo mismo <span class="eq">2 kg</span> (una cifra) que
+              <span class="eq">2,0 kg</span> (dos cifras).
+            </p>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Regla</th><th>Ejemplo</th><th>Cifras</th></tr></thead>
+                <tbody>
+                  <tr><td>Los ceros a la izquierda no cuentan</td><td><span class="eq">0,0042</span></td><td>2</td></tr>
+                  <tr><td>Los ceros entre cifras sí cuentan</td><td><span class="eq">10,03</span></td><td>4</td></tr>
+                  <tr><td>Los ceros finales tras la coma sí cuentan</td><td><span class="eq">2,50</span></td><td>3</td></tr>
+                  <tr><td>En notación científica cuentan las del coeficiente</td><td><span class="eq">4,5·10<sup>−4</sup></span></td><td>2</td></tr>
+                  <tr><td>Un entero sin coma puede ser ambiguo</td><td><span class="eq">1200</span></td><td>2, 3 o 4</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="key">
+              <h4>Reglas de operación</h4>
+              <ul style="margin-bottom:0">
+                <li><strong>Producto y cociente:</strong> el resultado tiene tantas cifras significativas como el dato con menos cifras.</li>
+                <li><strong>Suma y resta:</strong> se conservan los decimales del dato con menos decimales.</li>
+                <li><strong>Redondea al final</strong>, no en cada paso intermedio. Redondear antes acumula error.</li>
+              </ul>
+            </div>
+
+            <div class="warn">
+              <h4>No escribas 85,43729 N</h4>
+              <p style="margin:0">
+                Si los datos tienen dos cifras significativas, un resultado como <span class="eq">85 N</span>
+                es más honesto que <span class="eq">85,43729 N</span>. La calculadora no aporta precisión
+                que los datos no tienen.
+              </p>
+            </div>
+          </article>
+
+          <article class="concept" id="num-1-4">
+            <h3><span class="c-num">1.4</span> Análisis dimensional: comprobar sin resolver</h3>
+
+            <p>
+              Las dimensiones de ambos lados de una ecuación deben coincidir. Se representan con
+              <span class="eq">[M]</span> (masa), <span class="eq">[L]</span> (longitud) y
+              <span class="eq">[T]</span> (tiempo).
+            </p>
+
+            <div class="formula">
+              <span class="formula-label">Dimensiones útiles</span>
+              <span class="eq">[v] = L·T<sup>−1</sup> &nbsp;·&nbsp; [a] = L·T<sup>−2</sup> &nbsp;·&nbsp; [F] = M·L·T<sup>−2</sup></span>
+              <span class="formula-note">Energía y trabajo: M·L²·T⁻²; potencia: M·L²·T⁻³.</span>
+            </div>
+
+            <div class="derivation">
+              <div class="dstep"><span class="dnum">1</span><h4>Comprobar <span class="eq">v = at</span></h4>
+                <div class="mline"><span class="eq">[a][t] = (L·T<sup>−2</sup>)(T) = L·T<sup>−1</sup> = [v]</span><span class="why">Coherente.</span></div>
+              </div>
+              <div class="dstep"><span class="dnum">2</span><h4>Comprobar <span class="eq">F = ma</span></h4>
+                <div class="mline"><span class="eq">[m][a] = M·L·T<sup>−2</sup> = [F]</span><span class="why">Coherente.</span></div>
+              </div>
+              <div class="dstep"><span class="dnum">3</span><h4>Detectar un error</h4>
+                <p>La expresión <span class="eq">x = v/t</span> no puede ser una distancia: <span class="eq">[v]/[t] = L·T<sup>−2</sup></span>, que es una aceleración.</p>
+              </div>
+            </div>
+
+            <div class="note">
+              <h4>Las unidades también se operan</h4>
+              <p style="margin:0">
+                En <span class="eq">W = Fd</span>, la unidad es <span class="eq">N·m = J</span>. En
+                <span class="eq">P = W/t</span>, <span class="eq">J/s = W</span>. Si al final te queda
+                <span class="eq">N/s</span> donde esperabas energía, hay un error algebraico.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <!-- ================= 2. ÁLGEBRA ================= -->
+        <section class="block" id="algebra">
+          <div class="block-head">
+            <span class="block-num" aria-hidden="true">2</span>
+            <div>
+              <span class="eyebrow">Base 2 · La herramienta que más falla</span>
+              <h2>Álgebra para despejar y resolver</h2>
+              <p class="lead">
+                La mayoría de los fallos de un examen de Dinámica no son de Física: son de signos,
+                fracciones o despejes. Aquí tienes el procedimiento y los casos que aparecen.
+              </p>
+            </div>
+          </div>
+
+          <div class="math-bridge">
+            <strong>Conecta con Dinámica:</strong>
+            <span class="bridge-links">
+              <a href="index.html#c2-3">Equilibrio con dos cables</a>
+              <a href="index.html#c7-3">Máquina de Atwood</a>
+              <a href="index.html#c12-5">Balance de energía</a>
+            </span>
+          </div>
+
+          <article class="concept" id="alg-2-1">
+            <h3><span class="c-num">2.1</span> Jerarquía de operaciones, signos y fracciones</h3>
+
+            <p>
+              El orden es: paréntesis → potencias y raíces → productos y cocientes → sumas y restas.
+              Un signo menos delante de un paréntesis cambia el signo de <em>todo</em> lo que hay dentro.
+            </p>
+
+            <div class="grid-2">
+              <div class="warn">
+                <h4>Signos que se pierden</h4>
+                <p style="margin:0">
+                  <span class="eq">−3<sup>2</sup> = −9</span>, pero <span class="eq">(−3)<sup>2</sup> = 9</span>.
+                  En <span class="eq">−(a + b)</span> el resultado es <span class="eq">−a − b</span>, no
+                  <span class="eq">−a + b</span>.
+                </p>
+              </div>
+              <div class="warn">
+                <h4>Fracciones que no se suman así</h4>
+                <p style="margin:0">
+                  <span class="eq">1/2 + 1/3 = 5/6</span>, no <span class="eq">2/5</span>. Para sumar
+                  fracciones se busca un denominador común: <span class="eq">3/6 + 2/6 = 5/6</span>.
+                </p>
+              </div>
+            </div>
+
+            <div class="math-tool">
+              <h4>Producto cruzado</h4>
+              <p>
+                Si <span class="eq">a/b = c/d</span> y <span class="eq">b,d ≠ 0</span>, entonces
+                <span class="eq">a·d = b·c</span>. Es útil para despejar una fracción:
+              </p>
+              <div class="mline"><span class="eq"><span class="frac"><span class="num">F</span><span class="den">m</span></span> = a &nbsp;→&nbsp; F = ma</span><span class="why">Multiplica ambos miembros por m.</span></div>
+            </div>
+          </article>
+
+          <article class="concept" id="alg-2-2">
+            <h3><span class="c-num">2.2</span> Despejar una incógnita sin perder términos <span class="priority"><span class="stars">★★★</span> Imprescindible</span></h3>
+
+            <div class="key">
+              <h4>La regla de oro</h4>
+              <p style="margin:0">
+                No “pases” términos cambiando el signo. Aplica la <strong>misma operación</strong> a los
+                dos miembros de la ecuación. Así la igualdad se mantiene y no aparecen términos perdidos.
+              </p>
+            </div>
+
+            <div class="derivation">
+              <div class="dstep"><span class="dnum">1</span><h4>Despejar <span class="eq">a</span> en <span class="eq">F = ma</span></h4>
+                <p>La masa multiplica a la aceleración. La operación inversa es dividir entre m:</p>
+                <div class="mline"><span class="eq">F/m = ma/m &nbsp;→&nbsp; a = F/m</span><span class="why">Siempre que m ≠ 0.</span></div>
+              </div>
+              <div class="dstep"><span class="dnum">2</span><h4>Despejar <span class="eq">a</span> en <span class="eq">v<sup>2</sup> = v<sub>0</sub><sup>2</sup> + 2aΔx</span></h4>
+                <p>Primero resta <span class="eq">v<sub>0</sub><sup>2</sup></span> y después divide entre <span class="eq">2Δx</span>:</p>
+                <div class="mline"><span class="eq">v<sup>2</sup> − v<sub>0</sub><sup>2</sup> = 2aΔx</span><span class="why">Resta en ambos miembros.</span></div>
+                <div class="mline result"><span class="eq">a = <span class="frac"><span class="num">v<sup>2</sup> − v<sub>0</sub><sup>2</sup></span><span class="den">2Δx</span></span></span><span class="why">Divide entre 2Δx; si Δx = 0 no se puede usar.</span></div>
+              </div>
+              <div class="dstep"><span class="dnum">3</span><h4>Despejar <span class="eq">T</span> en <span class="eq">T + mg = mv<sup>2</sup>/R</span></h4>
+                <div class="mline"><span class="eq">T = <span class="frac"><span class="num">mv<sup>2</sup></span><span class="den">R</span></span> − mg</span><span class="why">Resta mg en ambos miembros.</span></div>
+                <div class="mline"><span class="eq">T = m(<span class="frac"><span class="num">v<sup>2</sup></span><span class="den">R</span></span> − g)</span><span class="why">Saca factor común m.</span></div>
+              </div>
+              <div class="dstep"><span class="dnum">4</span><h4>Despejar <span class="eq">v</span> en <span class="eq">E<sub>c</sub> = ½mv<sup>2</sup></span></h4>
+                <div class="mline"><span class="eq">2E<sub>c</sub> = mv<sup>2</sup> &nbsp;→&nbsp; v<sup>2</sup> = <span class="frac"><span class="num">2E<sub>c</sub></span><span class="den">m</span></span></span><span class="why">Multiplica por 2 y divide entre m.</span></div>
+                <div class="mline result"><span class="eq">v = <span class="sqrt">√<span class="rad">2E<sub>c</sub>/m</span></span></span><span class="why">La rapidez es la raíz positiva; el signo lo da el sentido del movimiento.</span></div>
+              </div>
+              <div class="dstep"><span class="dnum">5</span><h4>Despejar <span class="eq">μ</span> en <span class="eq">a = g(sen α − μcos α)</span></h4>
+                <div class="mline"><span class="eq">a/g = sen α − μcos α</span><span class="why">Divide entre g.</span></div>
+                <div class="mline"><span class="eq">μcos α = sen α − a/g</span><span class="why">Despeja el término con μ.</span></div>
+                <div class="mline result"><span class="eq">μ = <span class="frac"><span class="num">sen α − a/g</span><span class="den">cos α</span></span></span><span class="why">Válido si cos α ≠ 0.</span></div>
+              </div>
+            </div>
+
+            <div class="warn">
+              <h4>La raíz cuadrada no siempre es la solución física</h4>
+              <p style="margin:0">
+                Al resolver <span class="eq">v<sup>2</sup> = k</span> aparecen <span class="eq">v = +<span class="sqrt">√<span class="rad">k</span></span></span>
+                y <span class="eq">v = −<span class="sqrt">√<span class="rad">k</span></span></span>. La ecuación matemática tiene dos soluciones; el problema
+                físico elige la que tiene sentido (rapidez positiva o sentido del movimiento).
+              </p>
+            </div>
+          </article>
+
+          <article class="concept" id="alg-2-3">
+            <h3><span class="c-num">2.3</span> Sistemas de dos ecuaciones <span class="priority"><span class="stars">★★★</span> Imprescindible</span></h3>
+
+            <p>
+              Aparecen cuando hay dos incógnitas, por ejemplo dos tensiones o una aceleración y una
+              tensión. El método más seguro es <strong>sustituir</strong> o <strong>igualar</strong>.
+            </p>
+
+            <div class="derivation">
+              <div class="dstep"><span class="dnum">1</span><h4>Plantear</h4>
+                <p>Lámpara de 10 kg con dos cables a 30° y 60°. Equilibrio horizontal y vertical:</p>
+                <div class="mline"><span class="eq">T<sub>1</sub>cos30° = T<sub>2</sub>cos60°</span><span class="why">Eje X.</span></div>
+                <div class="mline"><span class="eq">T<sub>1</sub>sen30° + T<sub>2</sub>sen60° = 98</span><span class="why">Eje Y.</span></div>
+              </div>
+              <div class="dstep"><span class="dnum">2</span><h4>Despejar una incógnita</h4>
+                <div class="mline"><span class="eq">T<sub>1</sub> = T<sub>2</sub> · <span class="frac"><span class="num">cos60°</span><span class="den">cos30°</span></span> = 0,577T<sub>2</sub></span><span class="why">De la ecuación horizontal.</span></div>
+              </div>
+              <div class="dstep"><span class="dnum">3</span><h4>Sustituir en la otra</h4>
+                <div class="mline"><span class="eq">(0,577T<sub>2</sub>)(0,500) + T<sub>2</sub>(0,866) = 98</span><span class="why">Sustituye T₁.</span></div>
+                <div class="mline"><span class="eq">1,155T<sub>2</sub> = 98 &nbsp;→&nbsp; T<sub>2</sub> = 84,9 N</span><span class="why">Agrupa y divide.</span></div>
+                <div class="mline result"><span class="eq">T<sub>1</sub> = 0,577 · 84,9 = 49,0 N</span><span class="why">Vuelve a la relación.</span></div>
+              </div>
+            </div>
+
+            <div class="math-tool">
+              <h4>Método de determinantes (regla de Cramer)</h4>
+              <p>Para el sistema <span class="eq">ax + by = c</span>, <span class="eq">dx + ey = f</span>:</p>
+              <div class="mline"><span class="eq">D = ae − bd &nbsp;·&nbsp; x = <span class="frac"><span class="num">ce − bf</span><span class="den">D</span></span> &nbsp;·&nbsp; y = <span class="frac"><span class="num">af − cd</span><span class="den">D</span></span></span><span class="why">Si D = 0, no hay solución única.</span></div>
+            </div>
+
+            <div class="sim math-tool" id="tool-sistema">
+              <div class="sim-head"><span class="tag">Calculadora</span><h4>Resolver un sistema 2×2</h4></div>
+              <div class="sim-body">
+                <div class="sim-controls">
+                  <p style="margin:0;font-size:.82rem;color:var(--muted)">Sistema: <span class="eq">ax + by = c</span> · <span class="eq">dx + ey = f</span></p>
+                  <div class="math-inputs">
+                    <div class="control"><div class="control-top"><label for="sysA">a</label></div><input id="sysA" type="number" value="1" step="any"></div>
+                    <div class="control"><div class="control-top"><label for="sysB">b</label></div><input id="sysB" type="number" value="2" step="any"></div>
+                    <div class="control"><div class="control-top"><label for="sysC">c</label></div><input id="sysC" type="number" value="5" step="any"></div>
+                    <div class="control"><div class="control-top"><label for="sysD">d</label></div><input id="sysD" type="number" value="3" step="any"></div>
+                    <div class="control"><div class="control-top"><label for="sysE">e</label></div><input id="sysE" type="number" value="1" step="any"></div>
+                    <div class="control"><div class="control-top"><label for="sysF">f</label></div><input id="sysF" type="number" value="10" step="any"></div>
+                  </div>
+                </div>
+                <div class="sim-stage">
+                  <div class="math-result">
+                    <span class="mr-label">Solución</span>
+                    <span class="mr-value" id="sysSol">x = 3 · y = 1</span>
+                    <span class="mr-formula" id="sysDet">D = 1·1 − 2·3 = −5</span>
+                  </div>
+                </div>
+                <div class="sim-readout">
+                  <div class="readout"><span class="r-label math-label">x</span><span class="r-value" id="sysX">3</span></div>
+                  <div class="readout"><span class="r-label math-label">y</span><span class="r-value" id="sysY">1</span></div>
+                  <div class="readout"><span class="r-label">Estado</span><span class="r-value" id="sysState" style="font-size:.95rem">Solución única</span></div>
+                </div>
+                <details class="sim-math">
+                  <summary>Ver el desarrollo con los números</summary>
+                  <div class="math-body" id="sysSteps"></div>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <article class="concept" id="alg-2-4">
+            <h3><span class="c-num">2.4</span> Ecuaciones de segundo grado</h3>
+
+            <div class="formula accent">
+              <span class="formula-label">Fórmula general</span>
+              <span class="eq">ax<sup>2</sup> + bx + c = 0 &nbsp;→&nbsp; x = <span class="frac"><span class="num">−b ± <span class="sqrt">√<span class="rad">b<sup>2</sup> − 4ac</span></span></span><span class="den">2a</span></span></span>
+              <span class="formula-note">El discriminante Δ = b² − 4ac decide el número de soluciones reales.</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Discriminante</th><th>Soluciones reales</th><th>Interpretación</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="eq">Δ &gt; 0</span></td><td>Dos distintas</td><td>Dos instantes, dos posiciones posibles…</td></tr>
+                  <tr><td><span class="eq">Δ = 0</span></td><td>Una doble</td><td>El cuerpo pasa una sola vez por esa condición.</td></tr>
+                  <tr><td><span class="eq">Δ &lt; 0</span></td><td>Ninguna real</td><td>La situación física no ocurre con esos datos.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>Ejemplo aplicado: dos instantes para la misma altura</h4>
+            <p>
+              Se lanza una pelota hacia arriba a <span class="eq">20 m/s</span>. ¿Cuándo está a
+              <span class="eq">15 m</span> de altura? Con <span class="eq">y = v<sub>0</sub>t − ½gt<sup>2</sup></span>:
+            </p>
+            <div class="mline"><span class="eq">15 = 20t − 4,9t<sup>2</sup> &nbsp;→&nbsp; 4,9t<sup>2</sup> − 20t + 15 = 0</span><span class="why">Ordena en forma general.</span></div>
+            <div class="mline"><span class="eq">t = <span class="frac"><span class="num">20 ± <span class="sqrt">√<span class="rad">400 − 294</span></span></span><span class="den">9,8</span></span> = <span class="frac"><span class="num">20 ± 10,3</span><span class="den">9,8</span></span></span><span class="why">Sustituye a, b, c.</span></div>
+            <div class="mline result"><span class="eq">t<sub>1</sub> ≈ 0,99 s &nbsp;·&nbsp; t<sub>2</sub> ≈ 3,09 s</span><span class="why">Sube y luego baja por la misma altura (suma 4,08 s = 2v₀/g).</span></div>
+
+            <div class="warn">
+              <h4>No todas las soluciones son válidas</h4>
+              <p style="margin:0">
+                Un tiempo negativo puede ser matemáticamente correcto pero no físico si el movimiento
+                empieza en <span class="eq">t = 0</span>. Descarta las soluciones que no pertenecen al
+                intervalo de tiempo del problema.
+              </p>
+            </div>
+          </article>
+
+          <article class="concept" id="alg-2-5">
+            <h3><span class="c-num">2.5</span> Potencias y raíces: las trampas clásicas</h3>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Propiedad correcta</th><th>Error frecuente</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="eq"><span class="sqrt">√<span class="rad">a·b</span></span> = <span class="sqrt">√<span class="rad">a</span></span> · <span class="sqrt">√<span class="rad">b</span></span></span></td><td><span class="eq"><span class="sqrt">√<span class="rad">a + b</span></span> = <span class="sqrt">√<span class="rad">a</span></span> + <span class="sqrt">√<span class="rad">b</span></span></span> (falso)</td></tr>
+                  <tr><td><span class="eq">(a·b)<sup>2</sup> = a<sup>2</sup>b<sup>2</sup></span></td><td><span class="eq">(a + b)<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup></span> (falso)</td></tr>
+                  <tr><td><span class="eq">a<sup>m</sup>·a<sup>n</sup> = a<sup>m+n</sup></span></td><td><span class="eq">a<sup>m</sup> + a<sup>n</sup> = a<sup>m+n</sup></span> (falso)</td></tr>
+                  <tr><td><span class="eq">(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup></span></td><td><span class="eq">a<sup>m<sup>n</sup></sup> = a<sup>mn</sup></span> (solo si se cumplen condiciones)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="key">
+              <h4>Comprueba con números</h4>
+              <p style="margin:0">
+                <span class="eq"><span class="sqrt">√<span class="rad">9 + 16</span></span> = 5</span>, pero <span class="eq"><span class="sqrt">√<span class="rad">9</span></span> + <span class="sqrt">√<span class="rad">16</span></span> = 3 + 4 = 7</span>.
+                <span class="eq">(3 + 4)<sup>2</sup> = 49</span>, pero <span class="eq">3<sup>2</sup> + 4<sup>2</sup> = 25</span>.
+                Un contraejemplo numérico detecta la propiedad falsa en segundos.
+              </p>
+            </div>
+          </article>
+        </section>
+
+
+        <!-- ================= 3. TRIGONOMETRÍA ================= -->
+        <section class="block" id="trigonometria">
+          <div class="block-head">
+            <span class="block-num" aria-hidden="true">3</span>
+            <div>
+              <span class="eyebrow">Base 3 · Ángulos y triángulos</span>
+              <h2>Geometría y trigonometría</h2>
+              <p class="lead">
+                Casi todas las fuerzas oblicuas y todos los planos inclinados se resuelven con un
+                triángulo rectángulo. La trigonometría no es un adorno: es la herramienta que separa
+                una fuerza en sus componentes.
+              </p>
+            </div>
+          </div>
+
+          <div class="math-bridge">
+            <strong>Conecta con Dinámica:</strong>
+            <span class="bridge-links">
+              <a href="index.html#c2-2">Descomposición de fuerzas</a>
+              <a href="index.html#c6-1">Plano inclinado</a>
+              <a href="index.html#c10-2">Momento y brazo de palanca</a>
+            </span>
+          </div>
+
+          <article class="concept" id="tri-3-1">
+            <h3><span class="c-num">3.1</span> El triángulo rectángulo: SOH-CAH-TOA <span class="priority"><span class="stars">★★★</span> Imprescindible</span></h3>
+
+            <p>
+              En un triángulo rectángulo, respecto a un ángulo agudo α:
+            </p>
+            <ul>
+              <li><strong>Hipotenusa:</strong> el lado opuesto al ángulo recto (el más largo).</li>
+              <li><strong>Cateto opuesto:</strong> el lado que queda enfrente de α.</li>
+              <li><strong>Cateto contiguo o adyacente:</strong> el lado que forma el ángulo α con la hipotenusa.</li>
+            </ul>
+
+            <div class="formula accent">
+              <span class="formula-label">Definiciones</span>
+              <span class="eq">sen α = <span class="frac"><span class="num">opuesto</span><span class="den">hipotenusa</span></span> &nbsp;·&nbsp; cos α = <span class="frac"><span class="num">contiguo</span><span class="den">hipotenusa</span></span> &nbsp;·&nbsp; tan α = <span class="frac"><span class="num">opuesto</span><span class="den">contiguo</span></span></span>
+              <span class="formula-note">Regla mnemotécnica: SOH-CAH-TOA. El seno y el coseno nunca valen más de 1.</span>
+            </div>
+
+            <div class="derivation">
+              <div class="dstep"><span class="dnum">1</span><h4>Ejemplo directo</h4>
+                <p>Una fuerza de <span class="eq">F = 80 N</span> forma 30° con la horizontal. La hipotenusa
+                es F; el cateto opuesto es la componente vertical y el contiguo la horizontal.</p>
+                <div class="mline"><span class="eq">F<sub>x</sub> = 80 cos30° = 69,3 N</span><span class="why">Cateto contiguo.</span></div>
+                <div class="mline result"><span class="eq">F<sub>y</sub> = 80 sen30° = 40,0 N</span><span class="why">Cateto opuesto.</span></div>
+              </div>
+              <div class="dstep"><span class="dnum">2</span><h4>Comprobación</h4>
+                <div class="mline"><span class="eq"><span class="sqrt">√<span class="rad">69,3<sup>2</sup> + 40,0<sup>2</sup></span></span> = <span class="sqrt">√<span class="rad">4802 + 1600</span></span> = 80 N</span><span class="why">Pitágoras devuelve la hipotenusa.</span></div>
+              </div>
+            </div>
+
+            <div class="warn">
+              <h4>“Horizontal = coseno” no siempre es cierto</h4>
+              <p style="margin:0">
+                Depende de dónde esté el ángulo. Si el ángulo se mide desde la vertical, la componente
+                horizontal lleva el seno y la vertical el coseno. Dibuja el triángulo antes de elegir.
+              </p>
+            </div>
+          </article>
+
+          <article class="concept" id="tri-3-2">
+            <h3><span class="c-num">3.2</span> Ángulos notables y valores que conviene recordar</h3>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Ángulo</th><th>Seno</th><th>Coseno</th><th>Tangente</th></tr></thead>
+                <tbody>
+                  <tr><td>0°</td><td>0</td><td>1</td><td>0</td></tr>
+                  <tr><td>30°</td><td>1/2 = 0,500</td><td><span class="sqrt">√<span class="rad">3</span></span>/2 ≈ 0,866</td><td>1/<span class="sqrt">√<span class="rad">3</span></span> ≈ 0,577</td></tr>
+                  <tr><td>45°</td><td><span class="sqrt">√<span class="rad">2</span></span>/2 ≈ 0,707</td><td><span class="sqrt">√<span class="rad">2</span></span>/2 ≈ 0,707</td><td>1</td></tr>
+                  <tr><td>60°</td><td><span class="sqrt">√<span class="rad">3</span></span>/2 ≈ 0,866</td><td>1/2 = 0,500</td><td><span class="sqrt">√<span class="rad">3</span></span> ≈ 1,732</td></tr>
+                  <tr><td>90°</td><td>1</td><td>0</td><td>No definida</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              En los problemas de Dinámica aparecen mucho 30°, 45° y 60°. Si el enunciado da
+              <span class="eq">sen 37° = 3/5</span> y <span class="eq">cos 37° = 4/5</span>, úsalo:
+              es un triángulo 3-4-5 y evita redondeos.
+            </p>
+
+            <div class="note">
+              <h4>Ángulos complementarios</h4>
+              <p style="margin:0">
+                <span class="eq">sen(90° − α) = cos α</span> y <span class="eq">cos(90° − α) = sen α</span>.
+                Por eso un plano de 30° y otro de 60° intercambian seno y coseno.
+              </p>
+            </div>
+          </article>
+
+          <article class="concept" id="tri-3-3">
+            <h3><span class="c-num">3.3</span> Ángulo de referencia, cuadrantes y calculadora</h3>
+
+            <p>
+              La función <span class="eq">tan α = F<sub>y</sub>/F<sub>x</sub></span> no distingue por sí sola
+              el cuadrante: <span class="eq">arctan</span> devuelve un ángulo entre −90° y 90°. Para un vector:
+            </p>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Signos de F<sub>x</sub> y F<sub>y</sub></th><th>Cuadrante</th><th>Ángulo desde +X</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="eq">F<sub>x</sub> &gt; 0, F<sub>y</sub> &gt; 0</span></td><td>I</td><td><span class="eq">α = arctan(F<sub>y</sub>/F<sub>x</sub>)</span></td></tr>
+                  <tr><td><span class="eq">F<sub>x</sub> &lt; 0, F<sub>y</sub> &gt; 0</span></td><td>II</td><td><span class="eq">α = 180° + arctan(F<sub>y</sub>/F<sub>x</sub>)</span></td></tr>
+                  <tr><td><span class="eq">F<sub>x</sub> &lt; 0, F<sub>y</sub> &lt; 0</span></td><td>III</td><td><span class="eq">α = 180° + arctan(F<sub>y</sub>/F<sub>x</sub>)</span></td></tr>
+                  <tr><td><span class="eq">F<sub>x</sub> &gt; 0, F<sub>y</sub> &lt; 0</span></td><td>IV</td><td><span class="eq">α = 360° + arctan(F<sub>y</sub>/F<sub>x</sub>)</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="exam">
+              <h4>Comprueba el modo de la calculadora</h4>
+              <p style="margin:0">
+                <span class="eq">sen 30° = 0,5</span>, pero si la calculadora está en radianes,
+                <span class="eq">sen 30 ≈ −0,988</span>. Antes de un examen, comprueba que aparece
+                <strong>DEG</strong> o <strong>RAD</strong> según lo que necesites.
+              </p>
+            </div>
+
+            <div class="key">
+              <h4>Ejemplo con signo</h4>
+              <p style="margin:0">
+                Si <span class="eq">F<sub>x</sub> = −3 N</span> y <span class="eq">F<sub>y</sub> = 4 N</span>:
+                <span class="eq">arctan(4/−3) ≈ −53,1°</span>; como está en el cuadrante II,
+                <span class="eq">α = 180° − 53,1° = 126,9°</span>. El dibujo manda.
+              </p>
+            </div>
+          </article>
+
+          <article class="concept" id="tri-3-4">
+            <h3><span class="c-num">3.4</span> Por qué el plano inclinado usa seno y coseno al revés</h3>
+
+            <p>
+              En un plano inclinado, el ángulo α está entre el peso (vertical) y la normal
+              (perpendicular al plano). El peso se descompone en:
+            </p>
+            <div class="formula accent">
+              <span class="formula-label">Componentes del peso</span>
+              <span class="eq">P<sub>x</sub> = mg sen α &nbsp;&nbsp; P<sub>y</sub> = mg cos α</span>
+              <span class="formula-note">P<sub>x</sub> es paralela al plano; P<sub>y</sub> es perpendicular y se compensa con N.</span>
+            </div>
+
+            <div class="derivation">
+              <div class="dstep"><span class="dnum">1</span><h4>Dibuja el triángulo</h4>
+                <p>El peso apunta hacia abajo. La normal es perpendicular al plano. El ángulo entre el
+                peso y la normal es el mismo α que forma el plano con la horizontal (por lados
+                perpendiculares).</p>
+              </div>
+              <div class="dstep"><span class="dnum">2</span><h4>Identifica catetos</h4>
+                <p>Respecto a α, la componente paralela al plano es el cateto opuesto:
+                <span class="eq">mg sen α</span>. La perpendicular es el cateto contiguo:
+                <span class="eq">mg cos α</span>.</p>
+              </div>
+              <div class="dstep"><span class="dnum">3</span><h4>Comprueba los extremos</h4>
+                <p>Si <span class="eq">α = 0°</span>, el plano es horizontal: <span class="eq">P<sub>x</sub> = 0</span>
+                y <span class="eq">N = mg</span>. Si <span class="eq">α = 90°</span>, el plano es vertical:
+                <span class="eq">P<sub>x</sub> = mg</span> y <span class="eq">N = 0</span>. La fórmula pasa
+                las dos pruebas.</p>
+              </div>
+            </div>
+
+            <div class="note">
+              <h4>La masa se cancela al bajar sin rozamiento</h4>
+              <p style="margin:0">
+                <span class="eq">a = g sen α</span> no depende de la masa. Si dos bloques de distinta masa
+                bajan por el mismo plano ideal, llegan con la misma aceleración.
+              </p>
+            </div>
+          </article>
+
+          <article class="concept" id="tri-3-5">
+            <h3><span class="c-num">3.5</span> Pitágoras, distancia y ley del coseno</h3>
+
+            <div class="formula">
+              <span class="formula-label">Teorema de Pitágoras</span>
+              <span class="eq">hipotenusa<sup>2</sup> = cateto<sub>1</sub><sup>2</sup> + cateto<sub>2</sub><sup>2</sup></span>
+              <span class="formula-note">También se usa para el módulo de un vector: A = <span class="sqrt">√<span class="rad">A_x² + A_y²</span></span>.</span>
+            </div>
+
+            <p>
+              Para sumar dos fuerzas que forman un ángulo α cualquiera no basta Pitágoras. Se usa la
+              ley del coseno, que es la misma expresión de la resultante:
+            </p>
+            <div class="formula">
+              <span class="formula-label">Resultante de dos fuerzas</span>
+              <span class="eq">F<sub>R</sub><sup>2</sup> = F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup> + 2F<sub>1</sub>F<sub>2</sub>cos α</span>
+              <span class="formula-note">α es el ángulo entre las dos fuerzas. Si α = 90°, cos α = 0 y queda Pitágoras.</span>
+            </div>
+
+            <div class="derivation">
+              <div class="dstep"><span class="dnum">1</span><h4>Caso perpendicular</h4>
+                <div class="mline"><span class="eq">F<sub>R</sub> = <span class="sqrt">√<span class="rad">3<sup>2</sup> + 4<sup>2</sup></span></span> = 5 N</span><span class="why">Triángulo 3-4-5.</span></div>
+              </div>
+              <div class="dstep"><span class="dnum">2</span><h4>Caso con 60°</h4>
+                <div class="mline"><span class="eq">F<sub>R</sub> = <span class="sqrt">√<span class="rad">3<sup>2</sup> + 4<sup>2</sup> + 2·3·4·0,5</span></span> = <span class="sqrt">√<span class="rad">37</span></span> ≈ 6,1 N</span><span class="why">La resultante crece al acercarse las fuerzas.</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="concept" id="tri-3-6">
+            <h3><span class="c-num">3.6</span> Radianes y movimiento circular</h3>
+
+            <p>
+              Un ángulo también se mide en radianes. Una vuelta completa son <span class="eq">2π rad</span>,
+              es decir, <span class="eq">360°</span>. La relación es:
+            </p>
+            <div class="formula accent">
+              <span class="eq">π rad = 180° &nbsp;·&nbsp; 1 rad = 180°/π ≈ 57,3° &nbsp;·&nbsp; 1° = π/180 rad</span>
+            </div>
+
+            <p>
+              En Dinámica circular se usan radianes porque así la velocidad lineal es simplemente
+              <span class="eq">v = ωR</span>, con ω en rad/s. Si ω está en rpm, primero hay que convertir:
+            </p>
+            <div class="mline"><span class="eq">ω = <span class="frac"><span class="num">2π · rpm</span><span class="den">60</span></span> rad/s</span><span class="why">Una vuelta son 2π rad y un minuto son 60 s.</span></div>
+
+            <div class="math-tool">
+              <h4>Ejemplo: 30 rpm</h4>
+              <p style="margin-bottom:0">
+                <span class="eq">ω = 2π·30/60 = π rad/s ≈ 3,14 rad/s</span>. Si el radio es 0,50 m:
+                <span class="eq">v = ωR = 1,57 m/s</span> y <span class="eq">a<sub>c</sub> = ω<sup>2</sup>R ≈ 4,93 m/s<sup>2</sup></span>.
+              </p>
+            </div>
+          </article>
+
+          <div class="sim math-tool" id="tool-triangulo">
+            <div class="sim-head"><span class="tag">Calculadora</span><h4>Componentes de una fuerza</h4></div>
+            <div class="sim-body">
+              <div class="sim-controls">
+                <div class="control">
+                  <div class="control-top"><label for="triAngle">Ángulo α</label><output id="triAngleo" for="triAngle">30°</output></div>
+                  <input id="triAngle" type="range" min="5" max="85" step="1" value="30">
+                </div>
+                <div class="control">
+                  <div class="control-top"><label for="triHyp">Módulo F</label><output id="triHypo" for="triHyp">50 N</output></div>
+                  <input id="triHyp" type="range" min="1" max="100" step="1" value="50">
+                </div>
+                <p class="hint" style="margin:0">La fuerza es la hipotenusa; sus componentes son los catetos.</p>
+              </div>
+              <div class="sim-stage">
+                <svg id="triSvg" viewBox="0 0 360 240" role="img" aria-labelledby="sim-tri-title">
+                  <title id="sim-tri-title">Descomposición de una fuerza en componentes horizontal y vertical</title>
+                  <line class="svg-axis" x1="40" y1="200" x2="340" y2="200" marker-end="url(#arrow-ink)"></line>
+                  <line class="svg-axis" x1="40" y1="200" x2="40" y2="20" marker-end="url(#arrow-ink)"></line>
+                  <line id="triCompX" x1="40" y1="200" x2="200" y2="200" stroke="#2c5f9e" stroke-width="2" marker-end="url(#arrow-blue)"></line>
+                  <line id="triCompY" x1="200" y1="200" x2="200" y2="90" stroke="#a96a1b" stroke-width="2" marker-end="url(#arrow-amber)"></line>
+                  <line id="triVector" x1="40" y1="200" x2="200" y2="90" stroke="#0d5c63" stroke-width="2.8" marker-end="url(#arrow-teal)"></line>
+                  <path id="triArc" d="M75 200 A35 35 0 0 0 70 183" class="svg-angle"></path>
+                  <text id="triLblF" class="svg-label math" x="205" y="84" fill="#0d5c63">F</text>
+                  <text id="triLblFx" class="svg-label math" x="110" y="220" fill="#2c5f9e">F<tspan baseline-shift="sub" font-size="10">x</tspan></text>
+                  <text id="triLblFy" class="svg-label math" x="210" y="150" fill="#a96a1b">F<tspan baseline-shift="sub" font-size="10">y</tspan></text>
+                  <text id="triLblAng" class="svg-label math" x="78" y="192">α</text>
+                </svg>
+              </div>
+              <div class="sim-readout">
+                <div class="readout"><span class="r-label math-label">F<sub>x</sub> = F cos α</span><span class="r-value" id="triFx">43,3 <span class="u">N</span></span></div>
+                <div class="readout"><span class="r-label math-label">F<sub>y</sub> = F sen α</span><span class="r-value" id="triFy">25,0 <span class="u">N</span></span></div>
+                <div class="readout"><span class="r-label">Comprobación</span><span class="r-value" id="triTan">F<sub>y</sub>/F<sub>x</sub> = 0,577</span></div>
+              </div>
+              <details class="sim-math">
+                <summary>Ver el desarrollo simbólico</summary>
+                <div class="math-body">
+                  <p class="eq">F<sub>x</sub> = F cos α &nbsp;·&nbsp; F<sub>y</sub> = F sen α &nbsp;·&nbsp; tan α = F<sub>y</sub>/F<sub>x</sub></p>
+                  <p style="margin:0">El módulo se recupera con <span class="eq">F = <span class="sqrt">√<span class="rad">F<sub>x</sub><sup>2</sup> + F<sub>y</sub><sup>2</sup></span></span></span>.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 4. VECTORES ================= -->
+        <section class="block" id="vectores">
+          <div class="block-head">
+            <span class="block-num" aria-hidden="true">4</span>
+            <div>
+              <span class="eyebrow">Base 4 · El lenguaje de las fuerzas</span>
+              <h2>Vectores</h2>
+              <p class="lead">
+                Una fuerza no se describe solo con un número. Necesita módulo, dirección y sentido.
+                Los vectores son la forma de escribir esas tres cosas a la vez.
+              </p>
+            </div>
+          </div>
+
+          <div class="math-bridge">
+            <strong>Conecta con Dinámica:</strong>
+            <span class="bridge-links">
+              <a href="index.html#c0-2">Repaso de vectores</a>
+              <a href="index.html#c2-1">Fuerza resultante</a>
+              <a href="index.html#c11-1">Momento lineal</a>
+            </span>
+          </div>
+
+          <article class="concept" id="vec-4-1">
+            <h3><span class="c-num">4.1</span> Componentes, módulo y vectores unitarios</h3>
+
+            <p>
+              Un vector en el plano se escribe como <span class="eq"><span class="vec">F</span> = F<sub>x</sub><span class="vec">i</span> + F<sub>y</sub><span class="vec">j</span></span>.
+              Los vectores unitarios <span class="eq"><span class="vec">i</span></span> y
+              <span class="eq"><span class="vec">j</span></span> tienen módulo 1 y señalan los ejes X e Y.
+            </p>
+
+            <figure class="fig">
+              <svg viewBox="0 0 420 250" role="img" aria-labelledby="fig-vecmat-title fig-vecmat-desc">
+                <title id="fig-vecmat-title">Componentes de un vector en los ejes X e Y</title>
+                <desc id="fig-vecmat-desc">Un vector F forma un ángulo alfa con el eje X. Sus proyecciones sobre los ejes son Fx y Fy.</desc>
+                <line class="svg-axis" x1="55" y1="205" x2="390" y2="205" marker-end="url(#arrow-ink)"></line>
+                <line class="svg-axis" x1="55" y1="205" x2="55" y2="30" marker-end="url(#arrow-ink)"></line>
+                <line class="svg-dash" x1="247" y1="91" x2="247" y2="205"></line>
+                <line class="svg-dash" x1="55" y1="91" x2="247" y2="91"></line>
+                <line x1="55" y1="205" x2="247" y2="91" stroke="#0d5c63" stroke-width="2.4" marker-end="url(#arrow-teal)"></line>
+                <line x1="55" y1="205" x2="247" y2="205" stroke="#2c5f9e" stroke-width="2" marker-end="url(#arrow-blue)"></line>
+                <line x1="247" y1="205" x2="247" y2="91" stroke="#a96a1b" stroke-width="2" marker-end="url(#arrow-amber)"></line>
+                <path d="M105 205 A50 50 0 0 0 98 180" class="svg-angle"></path>
+                <text class="svg-label math" x="112" y="194">α</text>
+                <text class="svg-label math" x="255" y="82" fill="#0d5c63">F</text>
+                <text class="svg-label math" x="140" y="224" fill="#2c5f9e">F<tspan baseline-shift="sub" font-size="10">x</tspan> = F cos α</text>
+                <text class="svg-label math" x="258" y="150" fill="#a96a1b">F<tspan baseline-shift="sub" font-size="10">y</tspan> = F sen α</text>
+              </svg>
+              <figcaption><strong>Figura 4.1.</strong> La componente horizontal es la proyección sobre X; la vertical, la proyección sobre Y.</figcaption>
+            </figure>
+
+            <div class="formula">
+              <span class="formula-label">Módulo y dirección</span>
+              <span class="eq">F = <span class="sqrt">√<span class="rad">F<sub>x</sub><sup>2</sup> + F<sub>y</sub><sup>2</sup></span></span> &nbsp;&nbsp; tan α = <span class="frac"><span class="num">F<sub>y</sub></span><span class="den">F<sub>x</sub></span></span></span>
+              <span class="formula-note">El signo de las componentes determina el cuadrante.</span>
+            </div>
+          </article>
+
+          <article class="concept" id="vec-4-2">
+            <h3><span class="c-num">4.2</span> Suma y resta: la resultante</h3>
+
+            <p>
+              Para sumar vectores se suman componentes, no módulos (salvo que estén en la misma
+              dirección). La resultante <span class="eq"><span class="vec">F</span><sub>R</sub> = Σ<span class="vec">F</span><sub>i</sub></span>
+              es la suma vectorial de todas las fuerzas.
+            </p>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Situación</th><th>Módulo de la resultante</th><th>Dirección</th></tr></thead>
+                <tbody>
+                  <tr><td>Mismo sentido</td><td><span class="eq">F<sub>1</sub> + F<sub>2</sub></span></td><td>La común</td></tr>
+                  <tr><td>Sentidos opuestos</td><td><span class="eq">|F<sub>1</sub> − F<sub>2</sub>|</span></td><td>La de la mayor</td></tr>
+                  <tr><td>Perpendiculares</td><td><span class="eq"><span class="sqrt">√<span class="rad">F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup></span></span></span></td><td><span class="eq">tan α = F<sub>2</sub>/F<sub>1</sub></span></td></tr>
+                  <tr><td>Ángulo α</td><td><span class="eq"><span class="sqrt">√<span class="rad">F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup> + 2F<sub>1</sub>F<sub>2</sub>cos α</span></span></span></td><td>Componentes / ley del coseno</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="derivation">
+              <div class="dstep"><span class="dnum">1</span><h4>Suma por componentes</h4>
+                <div class="mline"><span class="eq">F<sub>Rx</sub> = F<sub>1x</sub> + F<sub>2x</sub> + …</span><span class="why">Suma de proyecciones en X.</span></div>
+                <div class="mline"><span class="eq">F<sub>Ry</sub> = F<sub>1y</sub> + F<sub>2y</sub> + …</span><span class="why">Suma de proyecciones en Y.</span></div>
+              </div>
+              <div class="dstep"><span class="dnum">2</span><h4>Recupera módulo y ángulo</h4>
+                <div class="mline result"><span class="eq">F<sub>R</sub> = <span class="sqrt">√<span class="rad">F<sub>Rx</sub><sup>2</sup> + F<sub>Ry</sub><sup>2</sup></span></span> &nbsp;·&nbsp; α = arctan(F<sub>Ry</sub>/F<sub>Rx</sub>)</span><span class="why">Ajusta el cuadrante mirando el dibujo.</span></div>
+              </div>
+            </div>
+
+            <div class="note">
+              <h4>La resta es sumar el opuesto</h4>
+              <p style="margin:0">
+                <span class="eq"><span class="vec">A</span> − <span class="vec">B</span> = <span class="vec">A</span> + (−<span class="vec">B</span>)</span>.
+                El vector <span class="eq">−<span class="vec">B</span></span> tiene el mismo módulo y dirección, pero sentido contrario.
+              </p>
+            </div>
+          </article>
+
+          <article class="concept" id="vec-4-3">
+            <h3><span class="c-num">4.3</span> Multiplicar por un escalar y proyectar</h3>
+
+            <p>
+              Multiplicar un vector por un número positivo cambia su módulo; si el número es negativo,
+              también invierte el sentido. Dividir entre 2 es multiplicar por 1/2.
+            </p>
+            <div class="mline"><span class="eq">k<span class="vec">F</span> = (kF<sub>x</sub>)<span class="vec">i</span> + (kF<sub>y</sub>)<span class="vec">j</span></span><span class="why">El escalar multiplica a cada componente.</span></div>
+
+            <p>
+              La <strong>proyección</strong> de una fuerza sobre una dirección es la componente que
+              realmente actúa en esa dirección. Si la fuerza forma un ángulo α con el desplazamiento,
+              la componente que realiza trabajo es <span class="eq">F cos α</span>.
+            </p>
+            <div class="formula">
+              <span class="formula-label">Trabajo como proyección</span>
+              <span class="eq">W = F·d·cos α</span>
+              <span class="formula-note">Solo la componente paralela al desplazamiento realiza trabajo.</span>
+            </div>
+
+            <div class="warn">
+              <h4>No sumes módulos sin mirar la dirección</h4>
+              <p style="margin:0">
+                Dos fuerzas de 5 N pueden dar 10 N, 0 N o cualquier valor entre 0 y 10 N según el ángulo.
+                La resultante es una suma vectorial, no aritmética.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <!-- ================= 5. GRÁFICAS ================= -->
+        <section class="block" id="graficas">
+          <div class="block-head">
+            <span class="block-num" aria-hidden="true">5</span>
+            <div>
+              <span class="eyebrow">Base 5 · Leer antes de calcular</span>
+              <h2>Funciones y gráficas</h2>
+              <p class="lead">
+                Una gráfica no es un dibujo decorativo: la pendiente y el área tienen significado
+                físico y unidades. Aprender a leerlas evita muchos errores.
+              </p>
+            </div>
+          </div>
+
+          <div class="math-bridge">
+            <strong>Conecta con Dinámica:</strong>
+            <span class="bridge-links">
+              <a href="index.html#c0-3">Gráficas de cinemática</a>
+              <a href="index.html#c3-2">Segunda ley</a>
+              <a href="index.html#c11-2">Impulso</a>
+              <a href="index.html#c12-1">Trabajo</a>
+            </span>
+          </div>
+
+          <article class="concept" id="gra-5-1">
+            <h3><span class="c-num">5.1</span> Variables, tablas y ejes</h3>
+            <p>
+              En una gráfica, la variable independiente va en el eje horizontal (X) y la dependiente
+              en el vertical (Y). Antes de dibujar, decide qué unidades tiene cada eje y qué rango
+              necesitas. Una tabla de valores es suficiente para ver la tendencia.
+            </p>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Gráfica</th><th>Eje X</th><th>Eje Y</th><th>Qué se lee</th></tr></thead>
+                <tbody>
+                  <tr><td>Posición–tiempo</td><td>t (s)</td><td>x (m)</td><td>Pendiente = velocidad.</td></tr>
+                  <tr><td>Velocidad–tiempo</td><td>t (s)</td><td>v (m/s)</td><td>Pendiente = aceleración; área = desplazamiento.</td></tr>
+                  <tr><td>Fuerza–tiempo</td><td>t (s)</td><td>F (N)</td><td>Área = impulso.</td></tr>
+                  <tr><td>Fuerza–posición</td><td>x (m)</td><td>F (N)</td><td>Área = trabajo.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="concept" id="gra-5-2">
+            <h3><span class="c-num">5.2</span> La recta: pendiente e intercepto <span class="priority"><span class="stars">★★★</span> Imprescindible</span></h3>
+
+            <div class="formula accent">
+              <span class="formula-label">Función lineal</span>
+              <span class="eq">y = m x + b</span>
+              <span class="formula-note">m es la pendiente (cuánto cambia y por unidad de x); b es el valor de y cuando x = 0.</span>
+            </div>
+
+            <div class="mline"><span class="eq">m = <span class="frac"><span class="num">Δy</span><span class="den">Δx</span></span> = <span class="frac"><span class="num">y<sub>2</sub> − y<sub>1</sub></span><span class="den">x<sub>2</sub> − x<sub>1</sub></span></span></span><span class="why">La pendiente tiene unidades de y/x.</span></div>
+
+            <p>
+              En <span class="eq">v = v<sub>0</sub> + at</span>, la gráfica v–t es una recta:
+              el intercepto es <span class="eq">v<sub>0</sub></span> y la pendiente es <span class="eq">a</span>.
+              Si la recta baja, la aceleración es negativa.
+            </p>
+
+            <div class="key">
+              <h4>Las unidades de la pendiente no son “metros”</h4>
+              <p style="margin:0">
+                En una gráfica v–t, la pendiente es <span class="eq">(m/s)/s = m/s<sup>2</sup></span>.
+                En una gráfica F–x, la pendiente es <span class="eq">N/m</span>. Escribe siempre
+                las unidades del cociente.
+              </p>
+            </div>
+          </article>
+
+          <article class="concept" id="gra-5-3">
+            <h3><span class="c-num">5.3</span> Parábolas y proporcionalidad inversa</h3>
+
+            <p>
+              Una función cuadrática tiene la forma <span class="eq">y = ax<sup>2</sup> + bx + c</span>.
+              Su gráfica es una parábola. En cinemática aparece en <span class="eq">x = ½at<sup>2</sup></span>
+              cuando <span class="eq">v<sub>0</sub> = 0</span>.
+            </p>
+            <div class="grid-2">
+              <div class="formula">
+                <span class="formula-label">Proporcionalidad directa</span>
+                <span class="eq">y = kx</span>
+                <span class="formula-note">Recta que pasa por el origen. Si x se duplica, y se duplica.</span>
+              </div>
+              <div class="formula">
+                <span class="formula-label">Proporcionalidad inversa</span>
+                <span class="eq">y = k/x</span>
+                <span class="formula-note">Hipérbola. Si x se duplica, y se reduce a la mitad. Ejemplo: a = F/m.</span>
+              </div>
+            </div>
+
+            <p>
+              La segunda ley <span class="eq">a = F/m</span> es una proporcionalidad inversa con la masa:
+              al representar la aceleración <span class="eq">a</span> frente a la inversa de la masa
+              <span class="eq">1/m</span> se obtiene una recta de pendiente <span class="eq">F</span>.
+            </p>
+          </article>
+
+          <article class="concept" id="gra-5-4">
+            <h3><span class="c-num">5.4</span> Seno y coseno: funciones periódicas</h3>
+            <p>
+              Las funciones <span class="eq">sen α</span> y <span class="eq">cos α</span> describen
+              componentes que cambian de forma periódica. Sus valores están entre −1 y 1. La gráfica
+              de <span class="eq">sen α</span> empieza en 0 y sube; la de <span class="eq">cos α</span>
+              empieza en 1 y baja.
+            </p>
+            <div class="note">
+              <h4>No confundas el ángulo con la componente</h4>
+              <p style="margin:0">
+                <span class="eq">F<sub>x</sub> = F cos α</span> puede ser negativo si α está en el
+                segundo o tercer cuadrante. El signo no es un error: indica el sentido de la componente.
+              </p>
+            </div>
+          </article>
+
+          <article class="concept" id="gra-5-5">
+            <h3><span class="c-num">5.5</span> Pendiente y área: las dos lecturas clave</h3>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Gráfica</th><th>Pendiente</th><th>Área bajo la curva</th></tr></thead>
+                <tbody>
+                  <tr><td>x–t</td><td>Velocidad <span class="eq">v</span></td><td>No suele usarse</td></tr>
+                  <tr><td>v–t</td><td>Aceleración <span class="eq">a</span></td><td>Desplazamiento <span class="eq">Δx</span></td></tr>
+                  <tr><td>F–t</td><td>No suele usarse</td><td>Impulso <span class="eq">I = Δp</span></td></tr>
+                  <tr><td>F–x</td><td>Constante elástica <span class="eq">k</span> si es un muelle</td><td>Trabajo <span class="eq">W</span></td></tr>
+                  <tr><td>a–F</td><td><span class="eq">1/m</span></td><td>No suele usarse</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="key">
+              <h4>El área también tiene signo</h4>
+              <p style="margin:0">
+                Si la gráfica está por debajo del eje, el área cuenta como negativa en el balance
+                (por ejemplo, un desplazamiento hacia atrás o un trabajo de rozamiento). No te quedes
+                solo con el valor absoluto.
+              </p>
+            </div>
+
+            <div class="sim math-tool" id="tool-grafica">
+              <div class="sim-head"><span class="tag">Explorador</span><h4>Pendiente y área en una gráfica v–t</h4></div>
+              <div class="sim-body">
+                <div class="sim-controls">
+                  <div class="control">
+                    <div class="control-top"><label for="vtV0">v<sub>0</sub></label><output id="vtV0o" for="vtV0">5 m/s</output></div>
+                    <input id="vtV0" type="range" min="0" max="30" step="1" value="5">
+                  </div>
+                  <div class="control">
+                    <div class="control-top"><label for="vtA">Aceleración a</label><output id="vtAo" for="vtA">2 m/s²</output></div>
+                    <input id="vtA" type="range" min="0" max="10" step="0.5" value="2">
+                  </div>
+                  <div class="control">
+                    <div class="control-top"><label for="vtT">Tiempo t</label><output id="vtTo" for="vtT">4 s</output></div>
+                    <input id="vtT" type="range" min="1" max="10" step="0.5" value="4">
+                  </div>
+                </div>
+                <div class="sim-stage">
+                  <svg id="vtSvg" viewBox="0 0 420 270" role="img" aria-labelledby="sim-vt-title">
+                    <title id="sim-vt-title">Gráfica velocidad-tiempo con pendiente y área</title>
+                    <line class="svg-axis" x1="50" y1="220" x2="400" y2="220" marker-end="url(#arrow-ink)"></line>
+                    <line class="svg-axis" x1="50" y1="220" x2="50" y2="20" marker-end="url(#arrow-ink)"></line>
+                    <polygon id="vtArea" points="50,220 50,180 160,150 160,220" fill="var(--accent-soft)" opacity=".75"></polygon>
+                    <line id="vtGuide" class="svg-dash" x1="160" y1="150" x2="160" y2="220"></line>
+                    <line id="vtLine" x1="50" y1="180" x2="160" y2="150" stroke="#0d5c63" stroke-width="2.6" marker-end="url(#arrow-teal)"></line>
+                    <text class="svg-label" x="405" y="225">t</text>
+                    <text class="svg-label" x="30" y="20">v</text>
+                    <text id="vtLblV0" class="svg-label math" x="25" y="184">v₀</text>
+                    <text id="vtLblV" class="svg-label math" x="168" y="148">v</text>
+                    <text id="vtLblT" class="svg-label small" x="150" y="240">t</text>
+                    <text id="vtLblArea" class="svg-label small" x="85" y="200">área = Δx</text>
+                  </svg>
+                </div>
+                <div class="sim-readout">
+                  <div class="readout"><span class="r-label math-label">v = v<sub>0</sub> + at</span><span class="r-value" id="vtV">13,0 <span class="u">m/s</span></span></div>
+                  <div class="readout"><span class="r-label">Pendiente</span><span class="r-value" id="vtSlope">2,0 <span class="u">m/s²</span></span></div>
+                  <div class="readout"><span class="r-label math-label">Área = Δx</span><span class="r-value" id="vtX">36,0 <span class="u">m</span></span></div>
+                </div>
+                <details class="sim-math">
+                  <summary>Ver el desarrollo simbólico</summary>
+                  <div class="math-body">
+                    <p class="eq">v = v<sub>0</sub> + at &nbsp;·&nbsp; Δx = (v<sub>0</sub> + v)t/2 = v<sub>0</sub>t + ½at<sup>2</sup></p>
+                    <p style="margin:0">La pendiente es a; el área del trapecio es el desplazamiento.</p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+        </section>
+
+
+        <!-- ================= 6. CÁLCULO CONCEPTUAL ================= -->
+        <section class="block" id="calculo">
+          <div class="block-head">
+            <span class="block-num" aria-hidden="true">6</span>
+            <div>
+              <span class="eyebrow">Base 6 · La idea, no la técnica</span>
+              <h2>Pendiente, área y cálculo conceptual</h2>
+              <p class="lead">
+                En 1.º de Bachillerato la Dinámica se resuelve con álgebra, pero las gráficas esconden
+                dos ideas de cálculo: la pendiente es una derivada y el área es una integral. No hace
+                falta integrar para entenderlas.
+              </p>
+            </div>
+          </div>
+
+          <div class="math-bridge">
+            <strong>Conecta con Dinámica:</strong>
+            <span class="bridge-links">
+              <a href="index.html#c0-3">Cinemática</a>
+              <a href="index.html#c11-2">Impulso</a>
+              <a href="index.html#c12-1">Trabajo</a>
+            </span>
+          </div>
+
+          <article class="concept" id="cal-6-1">
+            <h3><span class="c-num">6.1</span> Velocidad media, velocidad instantánea y derivada</h3>
+
+            <p>
+              La velocidad media entre dos instantes es <span class="eq">v<sub>m</sub> = Δx/Δt</span>.
+              Si reduces el intervalo, te acercas a la velocidad instantánea. Ese límite es la
+              <strong>derivada</strong> de la posición respecto al tiempo:
+            </p>
+            <div class="formula accent">
+              <span class="formula-label">Derivada como pendiente</span>
+              <span class="eq">v = <span class="frac"><span class="num">dx</span><span class="den">dt</span></span> &nbsp;&nbsp; a = <span class="frac"><span class="num">dv</span><span class="den">dt</span></span></span>
+              <span class="formula-note">La pendiente de la tangente en una gráfica x–t es la velocidad; en una v–t, la aceleración.</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Función</th><th>Derivada</th><th>Ejemplo físico</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="eq">x = k</span></td><td><span class="eq">0</span></td><td>Objeto en reposo: v = 0.</td></tr>
+                  <tr><td><span class="eq">x = vt</span></td><td><span class="eq">v</span></td><td>MRU: velocidad constante.</td></tr>
+                  <tr><td><span class="eq">x = ½at<sup>2</sup></span></td><td><span class="eq">at</span></td><td>MRUA desde el reposo: v = at.</td></tr>
+                  <tr><td><span class="eq">v = v<sub>0</sub> + at</span></td><td><span class="eq">a</span></td><td>Aceleración constante.</td></tr>
+                  <tr><td><span class="eq">x = t<sup>n</sup></span></td><td><span class="eq">n t<sup>n−1</sup></span></td><td>Regla de la potencia.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="derivation">
+              <div class="dstep"><span class="dnum">1</span><h4>Ejemplo</h4>
+                <p>Si <span class="eq">x(t) = 3t<sup>2</sup></span>, entonces <span class="eq">v(t) = 6t</span>
+                y <span class="eq">a(t) = 6</span> (constante).</p>
+              </div>
+              <div class="dstep"><span class="dnum">2</span><h4>Signo</h4>
+                <p>Si <span class="eq">v(t) = 20 − 9,8t</span>, la derivada es <span class="eq">−9,8</span>:
+                la aceleración apunta hacia abajo. La pendiente negativa no siempre significa “frenar”;
+                depende de hacia dónde se mueva el cuerpo.</p>
+              </div>
+            </div>
+
+            <div class="note">
+              <h4>No necesitas derivar en todos los problemas</h4>
+              <p style="margin:0">
+                Si la aceleración es constante, las fórmulas del MRUA ya son el resultado de integrar.
+                La derivada sirve para <em>entender</em> la pendiente y para comprobar gráficas.
+              </p>
+            </div>
+          </article>
+
+          <article class="concept" id="cal-6-2">
+            <h3><span class="c-num">6.2</span> Área bajo la curva e integral</h3>
+
+            <p>
+              El área bajo una gráfica también tiene significado. Si divides el área en rectángulos
+              muy estrechos y sumas, obtienes una <strong>integral</strong>. En Física aparece en:
+            </p>
+            <div class="formula">
+              <span class="formula-label">Tres áreas que ya conoces</span>
+              <span class="eq">Δx = ∫ v dt &nbsp;·&nbsp; I = ∫ F dt &nbsp;·&nbsp; W = ∫ F dx</span>
+              <span class="formula-note">Si la gráfica es una recta, el área es la de un rectángulo, un triángulo o un trapecio.</span>
+            </div>
+
+            <div class="grid-3">
+              <div class="math-tool">
+                <h4>Rectángulo</h4>
+                <p style="margin:0"><span class="eq">A = base · altura</span>. Fuerza constante en un intervalo de tiempo.</p>
+              </div>
+              <div class="math-tool">
+                <h4>Triángulo</h4>
+                <p style="margin:0"><span class="eq">A = ½ · base · altura</span>. Velocidad que crece desde cero.</p>
+              </div>
+              <div class="math-tool">
+                <h4>Trapecio</h4>
+                <p style="margin:0"><span class="eq">A = ½(v<sub>0</sub> + v) · t</span>. Velocidad inicial y final distintas.</p>
+              </div>
+            </div>
+
+            <div class="derivation">
+              <div class="dstep"><span class="dnum">1</span><h4>Ejemplo: área en una gráfica v–t</h4>
+                <p>De <span class="eq">t = 0</span> a <span class="eq">t = 4 s</span>, la velocidad pasa de
+                <span class="eq">5 m/s</span> a <span class="eq">13 m/s</span> con aceleración constante.</p>
+                <div class="mline"><span class="eq">Δx = ½(5 + 13)·4 = 36 m</span><span class="why">Área del trapecio.</span></div>
+                <div class="mline"><span class="eq">Δx = v<sub>0</sub>t + ½at<sup>2</sup> = 5·4 + ½·2·16 = 36 m</span><span class="why">La fórmula coincide.</span></div>
+              </div>
+            </div>
+
+            <div class="warn">
+              <h4>El área por debajo del eje es negativa</h4>
+              <p style="margin:0">
+                Si la velocidad es negativa, el desplazamiento es negativo. Si la fuerza se opone al
+                desplazamiento, el trabajo es negativo. No sumes áreas como si todas fueran positivas.
+              </p>
+            </div>
+          </article>
+
+          <article class="concept" id="cal-6-3">
+            <h3><span class="c-num">6.3</span> Qué usar en cada problema</h3>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Si piden…</th><th>Herramienta</th><th>Por qué</th></tr></thead>
+                <tbody>
+                  <tr><td>Aceleración con fuerza constante</td><td>MRUA + Newton</td><td>No hace falta derivar.</td></tr>
+                  <tr><td>Velocidad o altura sin tiempo</td><td>Energía</td><td>Evita despejar t.</td></tr>
+                  <tr><td>Impulso o fuerza media</td><td>Área F–t o <span class="eq">I = Δp</span></td><td>La integral es el área.</td></tr>
+                  <tr><td>Pendiente de una gráfica</td><td>Derivada / cociente incremental</td><td>Es una tasa de cambio.</td></tr>
+                  <tr><td>Velocidad instantánea</td><td>Derivada de x(t)</td><td>Límite de Δx/Δt.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="key">
+              <h4>La regla práctica</h4>
+              <p style="margin:0">
+                Si la gráfica es una recta, usa áreas de figuras geométricas. Si es una curva y no
+                conoces la función, no inventes una integral: en 1.º se trabaja con modelos sencillos.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <!-- ================= 7. ERRORES ================= -->
+        <section class="block" id="errores-matematicos">
+          <div class="block-head">
+            <span class="block-num" aria-hidden="true">!</span>
+            <div>
+              <span class="eyebrow">Control de calidad</span>
+              <h2>Errores matemáticos que cuestan puntos</h2>
+              <p class="lead">
+                Revisa esta lista antes de entregar un problema. Casi todos los fallos se detectan
+                con una comprobación rápida de unidades, signos o sentido físico.
+              </p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table table-striped">
+              <thead><tr><th>Error</th><th>Por qué está mal</th><th>Qué hacer</th></tr></thead>
+              <tbody>
+                <tr><td>Mezclar km/h con segundos</td><td>Las unidades no son coherentes.</td><td>Convierte al SI antes de sustituir.</td></tr>
+                <tr><td>Escribir <span class="eq">−3<sup>2</sup> = 9</span></td><td>El signo menos no está dentro del cuadrado.</td><td>Distingue <span class="eq">−(3<sup>2</sup>)</span> de <span class="eq">(−3)<sup>2</sup></span>.</td></tr>
+                <tr><td>Sumar fracciones mal</td><td><span class="eq">1/2 + 1/3 ≠ 2/5</span>.</td><td>Denominador común.</td></tr>
+                <tr><td>Pasar términos sin cambiar la operación</td><td>La igualdad deja de ser cierta.</td><td>Aplica la misma operación a los dos miembros.</td></tr>
+                <tr><td><span class="eq"><span class="sqrt">√<span class="rad">a + b</span></span> = <span class="sqrt">√<span class="rad">a</span></span> + <span class="sqrt">√<span class="rad">b</span></span></span></td><td>Es falso en general.</td><td>Comprueba con 9 y 16.</td></tr>
+                <tr><td><span class="eq">(a + b)<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup></span></td><td>Falta el doble producto.</td><td><span class="eq">a<sup>2</sup> + 2ab + b<sup>2</sup></span>.</td></tr>
+                <tr><td>Calculadora en radianes</td><td><span class="eq">sen 30</span> no es <span class="eq">sen 30°</span>.</td><td>Comprueba DEG/RAD.</td></tr>
+                <tr><td>Redondear en cada paso</td><td>El error se acumula.</td><td>Redondea solo al final.</td></tr>
+                <tr><td>Olvidar el signo de una componente</td><td>El vector apunta al cuadrante equivocado.</td><td>Dibuja y ajusta el ángulo.</td></tr>
+                <tr><td>Confundir pendiente y área</td><td>Son operaciones distintas.</td><td>Mira las unidades: pendiente = y/x; área = y·x.</td></tr>
+                <tr><td>Descartar una solución de la cuadrática sin mirar</td><td>Puede ser un tiempo negativo o un segundo instante válido.</td><td>Interpreta cada solución en el contexto.</td></tr>
+                <tr><td>Usar una fórmula fuera de sus condiciones</td><td>Por ejemplo, MRUA con aceleración no constante.</td><td>Comprueba las hipótesis antes de aplicarla.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Checklist rápida antes de entregar</h3>
+          <div class="math-check-list">
+            <div class="check-item"><input type="checkbox" id="mc1"><label for="mc1">Todos los datos están en el SI.</label></div>
+            <div class="check-item"><input type="checkbox" id="mc2"><label for="mc2">He escrito las unidades en cada resultado intermedio.</label></div>
+            <div class="check-item"><input type="checkbox" id="mc3"><label for="mc3">He comprobado las dimensiones de la fórmula final.</label></div>
+            <div class="check-item"><input type="checkbox" id="mc4"><label for="mc4">El signo de cada componente tiene sentido con el dibujo.</label></div>
+            <div class="check-item"><input type="checkbox" id="mc5"><label for="mc5">No he redondeado antes del resultado final.</label></div>
+            <div class="check-item"><input type="checkbox" id="mc6"><label for="mc6">El resultado tiene un orden de magnitud razonable.</label></div>
+            <div class="check-item"><input type="checkbox" id="mc7"><label for="mc7">He comprobado la solución en la ecuación original.</label></div>
+            <div class="check-item"><input type="checkbox" id="mc8"><label for="mc8">La calculadora está en el modo angular correcto.</label></div>
+            <div class="check-item"><input type="checkbox" id="mc9"><label for="mc9">He descartado soluciones sin sentido físico.</label></div>
+            <div class="check-item"><input type="checkbox" id="mc10"><label for="mc10">El resultado responde a lo que pedía el enunciado.</label></div>
+          </div>
+
+          <div class="note">
+            <h4>Anota el error, no solo el resultado</h4>
+            <p style="margin:0">
+              En el <a href="index.html#errores">registro de errores del temario</a> puedes guardar
+              qué tipo de fallo cometiste y la regla que lo corrige. Un error de matemáticas bien
+              anotado vale más que repetir diez ejercicios.
+            </p>
+          </div>
+        </section>
+
+        <!-- ================= 8. FORMULARIO ================= -->
+        <section class="block" id="formulario-matematico">
+          <div class="block-head">
+            <span class="block-num" aria-hidden="true">ƒ</span>
+            <div>
+              <span class="eyebrow">Resumen</span>
+              <h2>Formulario matemático</h2>
+              <p class="lead">
+                Las expresiones que aparecen en los problemas de Dinámica, agrupadas por tipo.
+                Si una fórmula no sabes de dónde sale, vuelve al bloque correspondiente.
+              </p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table table-striped">
+              <thead><tr><th>Tipo</th><th>Expresión</th><th>Observación</th></tr></thead>
+              <tbody>
+                <tr><td>Potencias</td><td><span class="eq">10<sup>a</sup>·10<sup>b</sup> = 10<sup>a+b</sup> &nbsp;·&nbsp; (10<sup>a</sup>)<sup>b</sup> = 10<sup>ab</sup></span></td><td>Notación científica.</td></tr>
+                <tr><td>Raíces</td><td><span class="eq"><span class="sqrt">√<span class="rad">ab</span></span> = <span class="sqrt">√<span class="rad">a</span></span>·<span class="sqrt">√<span class="rad">b</span></span> &nbsp;·&nbsp; <span class="sqrt">√<span class="rad">a/b</span></span> = <span class="sqrt">√<span class="rad">a</span></span>/<span class="sqrt">√<span class="rad">b</span></span></span></td><td>No se distribuye sobre sumas.</td></tr>
+                <tr><td>Pitágoras</td><td><span class="eq">h<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup></span></td><td>Triángulo rectángulo.</td></tr>
+                <tr><td>Seno</td><td><span class="eq">sen α = opuesto/hipotenusa</span></td><td>SOH.</td></tr>
+                <tr><td>Coseno</td><td><span class="eq">cos α = contiguo/hipotenusa</span></td><td>CAH.</td></tr>
+                <tr><td>Tangente</td><td><span class="eq">tan α = opuesto/contiguo</span></td><td>TOA.</td></tr>
+                <tr><td>Resultante</td><td><span class="eq">F<sub>R</sub> = <span class="sqrt">√<span class="rad">F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup> + 2F<sub>1</sub>F<sub>2</sub>cos α</span></span></span></td><td>Ángulo entre fuerzas.</td></tr>
+                <tr><td>Recta</td><td><span class="eq">y = mx + b</span></td><td>m = pendiente; b = intercepto.</td></tr>
+                <tr><td>Pendiente</td><td><span class="eq">m = Δy/Δx</span></td><td>Unidades de y/x.</td></tr>
+                <tr><td>Ecuación de 2.º grado</td><td><span class="eq">x = (−b ± <span class="sqrt">√<span class="rad">b<sup>2</sup> − 4ac</span></span>)/(2a)</span></td><td>Δ = b² − 4ac.</td></tr>
+                <tr><td>Sistema 2×2</td><td><span class="eq">D = ae − bd &nbsp;·&nbsp; x = (ce − bf)/D &nbsp;·&nbsp; y = (af − cd)/D</span></td><td>Si D = 0, no hay solución única.</td></tr>
+                <tr><td>Área trapecio</td><td><span class="eq">A = ½(b<sub>1</sub> + b<sub>2</sub>)h</span></td><td>Gráfica v–t.</td></tr>
+                <tr><td>Derivada</td><td><span class="eq">v = dx/dt &nbsp;·&nbsp; a = dv/dt</span></td><td>Pendiente de la tangente.</td></tr>
+                <tr><td>Integral</td><td><span class="eq">Δx = ∫v dt &nbsp;·&nbsp; I = ∫F dt</span></td><td>Área bajo la curva.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="key">
+            <h4>Si solo recuerdas una cosa</h4>
+            <p style="margin:0">
+              Antes de operar: <strong>dibuja</strong>, <strong>pasa al SI</strong>, <strong>trabaja con letras</strong>
+              y <strong>comprueba unidades y sentido</strong>. Las matemáticas son el idioma; la Física
+              decide qué solución tiene sentido.
+            </p>
+          </div>
+
+          <div class="math-bridge" style="margin-top:1.4rem">
+            <strong>Vuelve al temario:</strong>
+            <span class="bridge-links">
+              <a href="index.html#bloque-0">Bloque 0 · Fundamentos</a>
+              <a href="index.html#bloque-3">Leyes de Newton</a>
+              <a href="index.html#bloque-6">Planos inclinados</a>
+              <a href="index.html#bloque-12">Energía</a>
+            </span>
+          </div>
+        </section>
+
+
+
+      </div>
+
+      <footer class="footer">
+        <div class="wrap footer-grid">
+          <div>
+            <h4>Bases matemáticas de Dinámica</h4>
+            <p>
+              Página complementaria del temario de <a href="index.html">Dinámica · 1.º de Bachillerato</a>.
+              Las fórmulas se representan con MathML y se renderizan con MathJax local.
+            </p>
+          </div>
+          <div>
+            <h4>Volver</h4>
+            <ul style="padding-left:1.1em">
+              <li><a href="index.html">Temario de Dinámica</a></li>
+              <li><a href="index.html#bloque-0">Bloque 0 · Fundamentos</a></li>
+              <li><a href="index.html#formulario">Formulario de Dinámica</a></li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <a class="back-top" href="#inicio-mates" id="backTop" aria-label="Volver arriba">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+
+  <script src="js/mathjax-config.js" defer></script>
+  <script src="js/mathml.js" defer></script>
+  <script src="vendor/mathjax/mml-svg.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/matematicas.js" defer></script>
+</body>
+</html>
